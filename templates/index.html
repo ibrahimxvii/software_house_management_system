@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Imora Software House{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                <span>Leading Software Solutions</span>
+            </div>
+            <h1 class="hero-title">
+                Transforming Ideas Into
+                <span class="gradient-text">Digital Reality</span>
+            </h1>
+            <p class="hero-subtitle">
+                We craft innovative software solutions that empower businesses to thrive in the digital age. From concept to deployment, we're your trusted technology partner.
+            </p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('contact') }}" class="btn btn-primary btn-glow btn-lg">
+                    <span>Get Started</span>
+                    <i class="ph ph-arrow-right"></i>
+                </a>
+                <a href="{{ url_for('portfolio') }}" class="btn btn-outline btn-lg">
+                    <i class="ph ph-play-circle"></i>
+                    <span>View Portfolio</span>
+                </a>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="150">0</div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="50">0</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="5">0</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="orbit-container">
+                <div class="orbit-center">
+                    <div class="center-glow"></div>
+                    <i class="ph ph-code ph-3x"></i>
+                </div>
+                <div class="orbit-ring ring-1">
+                    <div class="orbit-item" style="--delay: 0s;">
+                        <i class="ph ph-react-logo"></i>
+                    </div>
+                </div>
+                <div class="orbit-ring ring-2">
+                    <div class="orbit-item" style="--delay: 2s;">
+                        <i class="ph ph-python-logo"></i>
+                    </div>
+                </div>
+                <div class="orbit-ring ring-3">
+                    <div class="orbit-item" style="--delay: 4s;">
+                        <i class="ph ph-cloud"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="floating-cards">
+                <div class="float-card card-1">
+                    <i class="ph ph-check-circle text-success"></i>
+                    <span>Clean Code</span>
+                </div>
+                <div class="float-card card-2">
+                    <i class="ph ph-shield-check text-primary"></i>
+                    <span>Secure</span>
+                </div>
+                <div class="float-card card-3">
+                    <i class="ph ph-lightning text-warning"></i>
+                    <span>Fast</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="scroll-indicator">
+        <div class="mouse">
+            <div class="wheel"></div>
+        </div>
+        <span>Scroll to explore</span>
+    </div>
+</section>
+
+<!-- Services Preview -->
+<section class="section section-glow" id="services">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Our Expertise</span>
+            <h2 class="section-title">Services We Offer</h2>
+            <p class="section-subtitle">Comprehensive digital solutions tailored to meet your unique business needs and drive growth.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card" data-tilt>
+                <div class="service-icon bg-primary-soft">
+                    <i class="ph ph-globe text-primary"></i>
+                </div>
+                <h3 class="service-title">Web Development</h3>
+                <p class="service-desc">Custom web applications built with modern frameworks for optimal performance and scalability.</p>
+                <a href="{{ url_for('services') }}" class="service-link">
+                    <span>Learn More</span>
+                    <i class="ph ph-arrow-right"></i>
+                </a>
+                <div class="service-glow"></div>
+            </div>
+
+            <div class="service-card" data-tilt>
+                <div class="service-icon bg-success-soft">
+                    <i class="ph ph-device-mobile text-success"></i>
+                </div>
+                <h3 class="service-title">Mobile Apps</h3>
+                <p class="service-desc">Native and cross-platform applications for iOS and Android with intuitive experiences.</p>
+                <a href="{{ url_for('services') }}" class="service-link">
+                    <span>Learn More</span>
+                    <i class="ph ph-arrow-right"></i>
+                </a>
+                <div class="service-glow"></div>
+            </div>
+
+            <div class="service-card" data-tilt>
+                <div class="service-icon bg-warning-soft">
+                    <i class="ph ph-brain text-warning"></i>
+                </div>
+                <h3 class="service-title">AI & ML Solutions</h3>
+                <p class="service-desc">Intelligent systems powered by machine learning to automate and optimize operations.</p>
+                <a href="{{ url_for('services') }}" class="service-link">
+                    <span>Learn More</span>
+                    <i class="ph ph-arrow-right"></i>
+                </a>
+                <div class="service-glow"></div>
+            </div>
+        </div>
+
+        <div class="section-cta">
+            <a href="{{ url_for('services') }}" class="btn btn-outline btn-lg">
+                View All Services
+                <i class="ph ph-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="split-layout">
+            <div class="split-visual">
+                <div class="feature-showcase">
+                    <div class="showcase-card main-card">
+                        <div class="card-content">
+                            <i class="ph ph-trophy text-primary ph-2x"></i>
+                            <h4>Award Winning</h4>
+                            <p>Best Tech Company 2024</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card float-card-1">
+                        <i class="ph ph-users text-success"></i>
+                        <span>50+ Team</span>
+                    </div>
+                    <div class="showcase-card float-card-2">
+                        <i class="ph ph-star text-warning"></i>
+                        <span>4.9 Rating</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="split-content">
+                <span class="section-tag">Why Choose Us</span>
+                <h2 class="section-title">We Deliver Excellence in Every Project</h2>
+                
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="ph ph-check-circle text-primary"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Expert Team</h4>
+                            <p>Skilled developers, designers, and strategists with years of industry experience.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="ph ph-check-circle text-primary"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Agile Methodology</h4>
+                            <p>Flexible development process ensuring timely delivery and continuous improvement.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="ph ph-check-circle text-primary"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>24/7 Support</h4>
+                            <p>Round-the-clock technical support and maintenance services for all clients.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="ph ph-check-circle text-primary"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Scalable Solutions</h4>
+                            <p>Future-proof architecture designed to grow with your business needs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section">
+    <div class="container">
+        <div class="cta-card">
+            <div class="cta-glow"></div>
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Start Your Project?</h2>
+                <p class="cta-subtitle">Let's collaborate to turn your vision into reality. Get in touch today for a free consultation.</p>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary btn-glow btn-lg">
+                    Contact Us Now
+                    <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

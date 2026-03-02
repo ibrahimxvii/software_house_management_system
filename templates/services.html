@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services - Imora Software House{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="page-header-content">
+        <h1 class="page-title">Our Services</h1>
+        <p class="page-subtitle">Comprehensive digital solutions for modern businesses</p>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('index') }}">Home</a>
+            <i class="ph ph-caret-right"></i>
+            <span>Services</span>
+        </nav>
+    </div>
+    <div class="page-header-glow"></div>
+</section>
+
+<!-- Services Grid -->
+<section class="section">
+    <div class="container">
+        <div class="services-detailed-grid">
+            <!-- Web Development -->
+            <div class="service-detailed-card" data-tilt>
+                <div class="service-number">01</div>
+                <div class="service-icon-large bg-primary-soft">
+                    <i class="ph ph-globe text-primary ph-2x"></i>
+                </div>
+                <h3 class="service-title">Web Development</h3>
+                <p class="service-desc">Custom web applications built with cutting-edge technologies. We create responsive, scalable, and secure web solutions.</p>
+                <ul class="service-features">
+                    <li><i class="ph ph-check text-primary"></i>React & Vue.js Applications</li>
+                    <li><i class="ph ph-check text-primary"></i>Python Flask & Django</li>
+                    <li><i class="ph ph-check text-primary"></i>E-commerce Solutions</li>
+                    <li><i class="ph ph-check text-primary"></i>API Development</li>
+                    <li><i class="ph ph-check text-primary"></i>Progressive Web Apps</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline btn-sm w-full">Get Quote</a>
+            </div>
+
+            <!-- Mobile Apps -->
+            <div class="service-detailed-card" data-tilt>
+                <div class="service-number">02</div>
+                <div class="service-icon-large bg-success-soft">
+                    <i class="ph ph-device-mobile text-success ph-2x"></i>
+                </div>
+                <h3 class="service-title">Mobile Apps</h3>
+                <p class="service-desc">Native and cross-platform mobile applications that deliver exceptional user experiences on iOS and Android.</p>
+                <ul class="service-features">
+                    <li><i class="ph ph-check text-success"></i>iOS Development (Swift)</li>
+                    <li><i class="ph ph-check text-success"></i>Android Development (Kotlin)</li>
+                    <li><i class="ph ph-check text-success"></i>React Native & Flutter</li>
+                    <li><i class="ph ph-check text-success"></i>App Store Optimization</li>
+                    <li><i class="ph ph-check text-success"></i>Maintenance & Support</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline btn-sm w-full">Get Quote</a>
+            </div>
+
+            <!-- AI & ML -->
+            <div class="service-detailed-card" data-tilt>
+                <div class="service-number">03</div>
+                <div class="service-icon-large bg-warning-soft">
+                    <i class="ph ph-brain text-warning ph-2x"></i>
+                </div>
+                <h3 class="service-title">AI & Machine Learning</h3>
+                <p class="service-desc">Intelligent systems that learn and adapt. Harness the power of AI to automate processes.</p>
+                <ul class="service-features">
+                    <li><i class="ph ph-check text-warning"></i>Predictive Analytics</li>
+                    <li><i class="ph ph-check text-warning"></i>Natural Language Processing</li>
+                    <li><i class="ph ph-check text-warning"></i>Computer Vision</li>
+                    <li><i class="ph ph-check text-warning"></i>Chatbots & Assistants</li>
+                    <li><i class="ph ph-check text-warning"></i>Data Mining</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline btn-sm w-full">Get Quote</a>
+            </div>
+
+            <!-- Cloud -->
+            <div class="service-detailed-card" data-tilt>
+                <div class="service-number">04</div>
+                <div class="service-icon-large bg-info-soft">
+                    <i class="ph ph-cloud-arrow-up text-info ph-2x"></i>
+                </div>
+                <h3 class="service-title">Cloud Deployment</h3>
+                <p class="service-desc">Scalable cloud infrastructure setup and management. We help you migrate and optimize.</p>
+                <ul class="service-features">
+                    <li><i class="ph ph-check text-info"></i>AWS & Azure Solutions</li>
+                    <li><i class="ph ph-check text-info"></i>Google Cloud Platform</li>
+                    <li><i class="ph ph-check text-info"></i>Docker & Kubernetes</li>
+                    <li><i class="ph ph-check text-info"></i>CI/CD Pipelines</li>
+                    <li><i class="ph ph-check text-info"></i>24/7 Monitoring</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline btn-sm w-full">Get Quote</a>
+            </div>
+
+            <!-- UI/UX -->
+            <div class="service-detailed-card" data-tilt>
+                <div class="service-number">05</div>
+                <div class="service-icon-large bg-danger-soft">
+                    <i class="ph ph-paint-brush text-danger ph-2x"></i>
+                </div>
+                <h3 class="service-title">UI/UX Design</h3>
+                <p class="service-desc">User-centered design that delights. We create intuitive interfaces and engaging experiences.</p>
+                <ul class="service-features">
+                    <li><i class="ph ph-check text-danger"></i>User Research</li>
+                    <li><i class="ph ph-check text-danger"></i>Wireframing & Prototyping</li>
+                    <li><i class="ph ph-check text-danger"></i>Visual Design</li>
+                    <li><i class="ph ph-check text-danger"></i>Usability Testing</li>
+                    <li><i class="ph ph-check text-danger"></i>Design Systems</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline btn-sm w-full">Get Quote</a>
+            </div>
+
+            <!-- Consulting -->
+            <div class="service-detailed-card" data-tilt>
+                <div class="service-number">06</div>
+                <div class="service-icon-large bg-secondary-soft">
+                    <i class="ph ph-chart-line-up text-secondary ph-2x"></i>
+                </div>
+                <h3 class="service-title">IT Consulting</h3>
+                <p class="service-desc">Strategic technology consulting to help you make informed decisions and maximize ROI.</p>
+                <ul class="service-features">
+                    <li><i class="ph ph-check text-secondary"></i>Digital Strategy</li>
+                    <li><i class="ph ph-check text-secondary"></i>Technology Assessment</li>
+                    <li><i class="ph ph-check text-secondary"></i>Process Optimization</li>
+                    <li><i class="ph ph-check text-secondary"></i>Security Audits</li>
+                    <li><i class="ph ph-check text-secondary"></i>Training & Support</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline btn-sm w-full">Get Quote</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">How We Work</span>
+            <h2 class="section-title">Our Process</h2>
+        </div>
+
+        <div class="process-timeline">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Discovery</h4>
+                    <p>Understanding your requirements and business goals</p>
+                </div>
+            </div>
+            <div class="process-connector"></div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Planning</h4>
+                    <p>Creating detailed roadmap and architecture</p>
+                </div>
+            </div>
+            <div class="process-connector"></div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Development</h4>
+                    <p>Agile development with regular updates</p>
+                </div>
+            </div>
+            <div class="process-connector"></div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Delivery</h4>
+                    <p>Testing, deployment, and ongoing support</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+    <div class="container text-center">
+        <h2 class="section-title">Need a Custom Solution?</h2>
+        <p class="section-subtitle">Let's discuss your project requirements and create something amazing together.</p>
+        <a href="{{ url_for('contact') }}" class="btn btn-primary btn-glow btn-lg">Start a Project</a>
+    </div>
+</section>
+{% endblock %}

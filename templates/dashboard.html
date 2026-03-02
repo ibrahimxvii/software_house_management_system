@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Imora Software House{% endblock %}
+
+{% block content %}
+<!-- Dashboard Header -->
+<header class="dashboard-header">
+    <div class="container">
+        <div class="dashboard-header-content">
+            <div>
+                <h4 class="dashboard-title">Admin Dashboard</h4>
+                <p class="dashboard-welcome">Welcome back, {{ session.username }}!</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="{{ url_for('index') }}" class="btn btn-glass btn-sm">
+                    <i class="ph ph-house"></i>
+                    View Site
+                </a>
+                <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">
+                    <i class="ph ph-sign-out"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Dashboard Content -->
+<section class="section dashboard-section">
+    <div class="container">
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card-dashboard">
+                <div class="stat-icon bg-primary-soft">
+                    <i class="ph ph-envelope text-primary ph-2x"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ messages|length }}</h3>
+                    <p>Total Messages</p>
+                </div>
+            </div>
+            <div class="stat-card-dashboard">
+                <div class="stat-icon bg-success-soft">
+                    <i class="ph ph-check-circle text-success ph-2x"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ messages|length }}</h3>
+                    <p>New Messages</p>
+                </div>
+            </div>
+            <div class="stat-card-dashboard">
+                <div class="stat-icon bg-info-soft">
+                    <i class="ph ph-calendar text-info ph-2x"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ messages|length }}</h3>
+                    <p>This Month</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Table -->
+        <div class="table-card">
+            <div class="table-header">
+                <h5><i class="ph ph-inbox text-primary"></i> Contact Messages</h5>
+                <div class="table-actions">
+                    <button class="btn btn-sm btn-outline" onclick="refreshData()">
+                        <i class="ph ph-arrow-clockwise"></i>
+                        Refresh
+                    </button>
+                    <button class="btn btn-sm btn-outline" onclick="exportData()">
+                        <i class="ph ph-download"></i>
+                        Export
+                    </button>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="data-table" id="messagesTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if messages %}
+                            {% for message in messages %}
+                            <tr id="message-row-{{ message.id }}">
+                            <td>{{ message.id }}</td>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar-sm bg-primary-soft">
+                                            {{ message.name[0] }}
+                                        </div>
+                                        <span class="user-name">{{ message.name }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="mailto:{{ message.email }}" class="email-link">{{ message.email }}</a>
+                                </td>
+                                <td>
+                                    <span class="badge badge-soft">{{ message.subject }}</span>
+                                </td>
+                                <td>
+                                    <span class="message-preview" title="{{ message.message }}">
+                                        {{ message.message[:50] }}{% if message.message|length > 50 %}...{% endif %}
+                                    </span>
+                                </td>
+                                <td>
+                                    <small class="text-muted">{{ message.created_at }}</small>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-icon btn-sm btn-primary-soft" onclick="viewMessage('{{ message.name }}', '{{ message.email }}', '{{ message.subject }}', '{{ message.message }}', '{{ message.created_at }}')" title="View">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                      <form action="{{ url_for('delete_message', id=message.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this message?');">
+                                        <button type="submit" class="btn btn-icon btn-sm btn-danger-soft" title="Delete">
+                                                <i class="ph ph-trash"></i>
+                                         </button>
+                                      </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    <i class="ph ph-inbox ph-3x"></i>
+                                    <p>No messages found</p>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            
+            {% if messages %}
+            <div class="table-footer">
+                <small class="text-muted">Showing {{ messages|length }} message(s)</small>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- View Message Modal -->
+<div class="modal" id="viewMessageModal">
+    <div class="modal-content glass-card">
+        <div class="modal-header">
+            <h5 class="modal-title">Message Details</h5>
+            <button class="modal-close" onclick="closeModal()">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="message-detail">
+                <label>From</label>
+                <p class="detail-name" id="modalName"></p>
+                <p class="detail-email" id="modalEmail"></p>
+            </div>
+            <div class="message-detail">
+                <label>Subject</label>
+                <p class="detail-subject" id="modalSubject"></p>
+            </div>
+            <div class="message-detail">
+                <label>Message</label>
+                <div class="detail-message" id="modalMessage"></div>
+            </div>
+            <div class="message-detail">
+                <label>Received</label>
+                <p class="detail-date text-muted" id="modalDate"></p>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+            <a href="#" class="btn btn-primary" id="replyBtn">Reply</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function viewMessage(name, email, subject, message, date) {
+    document.getElementById('modalName').textContent = name;
+    document.getElementById('modalEmail').textContent = email;
+    document.getElementById('modalSubject').textContent = subject;
+    document.getElementById('modalMessage').textContent = message;
+    document.getElementById('modalDate').textContent = date;
+    document.getElementById('replyBtn').href = 'mailto:' + email;
+    
+    document.getElementById('viewMessageModal').classList.add('active');
+}
+
+function closeModal() {
+    document.getElementById('viewMessageModal').classList.remove('active');
+}
+
+function deleteMessage(id) {
+    if (!confirm('Are you sure you want to delete this message?')) {
+        return;
+    }
+    
+    fetch(`/delete-message/${id}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => {
+        if (response.ok) {
+            // Remove the row from table
+            const row = document.getElementById(`message-row-${id}`);
+            if (row) {
+                row.remove();
+            }
+            showFlash('Message deleted successfully.', 'success');
+        } else {
+            showFlash('Failed to delete message.', 'danger');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showFlash('An error occurred.', 'danger');
+    });
+}
+
+function refreshData() {
+    location.reload();
+}
+
+function exportData() {
+    const table = document.getElementById('messagesTable');
+    let csv = [];
+    const rows = table.querySelectorAll('tr');
+    
+    for (let i = 0; i < rows.length; i++) {
+        const row = [], cols = rows[i].querySelectorAll('td, th');
+        for (let j = 0; j < cols.length - 1; j++) {
+            let data = cols[j].innerText.replace(/"/g, '""');
+            row.push('"' + data + '"');
+        }
+        csv.push(row.join(','));
+    }
+    
+    const csvContent = 'data:text/csv;charset=utf-8,' + csv.join('\n');
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement('a');
+    link.setAttribute('href', encodedUri);
+    link.setAttribute('download', 'messages.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+// Close modal on outside click
+document.getElementById('viewMessageModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeModal();
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Imora Software House{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="page-header-content">
+        <h1 class="page-title">About Us</h1>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('index') }}">Home</a>
+            <i class="ph ph-caret-right"></i>
+            <span>About</span>
+        </nav>
+    </div>
+    <div class="page-header-glow"></div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="section">
+    <div class="container">
+        <div class="cards-grid col-2">
+            <div class="info-card gradient-border">
+                <div class="info-icon bg-primary-soft">
+                    <i class="ph ph-target text-primary ph-2x"></i>
+                </div>
+                <h3 class="info-title">Our Mission</h3>
+                <p class="info-text">To empower businesses with innovative software solutions that drive growth, efficiency, and digital transformation. We strive to bridge the gap between complex technology and user-friendly experiences.</p>
+                <div class="card-shine"></div>
+            </div>
+            
+            <div class="info-card gradient-border">
+                <div class="info-icon bg-success-soft">
+                    <i class="ph ph-eye text-success ph-2x"></i>
+                </div>
+                <h3 class="info-title">Our Vision</h3>
+                <p class="info-text">To be the global leader in software innovation, recognized for our commitment to excellence, integrity, and customer success. We envision technology seamlessly integrating with human potential.</p>
+                <div class="card-shine"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Story -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="split-layout reverse">
+            <div class="split-content">
+                <span class="section-tag">Our Story</span>
+                <h2 class="section-title">From Startup to Industry Leader</h2>
+                <p class="section-text">Founded in 2019, Imora Software House began with a simple belief: technology should work for people, not against them. What started as a small team of passionate developers has grown into a full-service digital agency serving clients worldwide.</p>
+                <p class="section-text">Our journey has been defined by continuous learning, adaptation to emerging technologies, and an unwavering commitment to our clients' success.</p>
+                
+                <div class="checklist">
+                    <div class="check-item">
+                        <i class="ph ph-check text-primary"></i>
+                        <span>Quality First Approach</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="ph ph-check text-primary"></i>
+                        <span>Client Focused Strategy</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="ph ph-check text-primary"></i>
+                        <span>Innovation Driven Culture</span>
+                    </div>
+                    <div class="check-item">
+                        <i class="ph ph-check text-primary"></i>
+                        <span>Result Oriented Execution</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="split-visual">
+                <div class="story-visual">
+                    <div class="story-years">
+                        <span class="years-count">5+</span>
+                        <span class="years-text">Years of<br>Excellence</span>
+                    </div>
+                    <div class="story-image">
+                        <i class="ph ph-buildings text-primary ph-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Our Team</span>
+            <h2 class="section-title">Meet The Experts</h2>
+            <p class="section-subtitle">Our talented team of professionals is dedicated to delivering exceptional results.</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card" data-tilt>
+                <div class="team-image">
+                    <div class="team-avatar bg-gradient-primary">
+                        <i class="ph ph-user text-white ph-3x"></i>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="#" class="social-icon"><i class="ph ph-twitter-logo"></i></a>
+                        <a href="#" class="social-icon"><i class="ph ph-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h4 class="team-name">Muhammad Ibrahim</h4>
+                    <p class="team-role">CEO & Founder</p>
+                    <p class="team-bio">Visionary leader with 10+ years in software architecture and business strategy.</p>
+                </div>
+            </div>
+
+            <div class="team-card" data-tilt>
+                <div class="team-image">
+                    <div class="team-avatar bg-gradient-success">
+                        <i class="ph ph-user text-white ph-3x"></i>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="#" class="social-icon"><i class="ph ph-github-logo"></i></a>
+                        <a href="#" class="social-icon"><i class="ph ph-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h4 class="team-name">Muzammil Tahir</h4>
+                    <p class="team-role">Technical Director</p>
+                    <p class="team-bio">AI & ML expert and Full-stack expert specializing in scalable cloud architectures and DevOps.</p>
+                </div>
+            </div>
+
+            <div class="team-card" data-tilt>
+                <div class="team-image">
+                    <div class="team-avatar bg-gradient-warning">
+                        <i class="ph ph-user text-white ph-3x"></i>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="#" class="social-icon"><i class="ph ph-dribbble-logo"></i></a>
+                        <a href="#" class="social-icon"><i class="ph ph-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h4 class="team-name">Zeeshan Alam</h4>
+                    <p class="team-role">Lead Designer</p>
+                    <p class="team-bio">Creative genius crafting intuitive UI/UX experiences that users love.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Our Values</span>
+            <h2 class="section-title">What We Stand For</h2>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon bg-primary-soft">
+                    <i class="ph ph-heart text-primary ph-2x"></i>
+                </div>
+                <h4>Passion</h4>
+                <p>We love what we do and bring enthusiasm to every project.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon bg-success-soft">
+                    <i class="ph ph-shield-check text-success ph-2x"></i>
+                </div>
+                <h4>Integrity</h4>
+                <p>Honest, transparent, and ethical in all our dealings.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon bg-info-soft">
+                    <i class="ph ph-lightbulb text-info ph-2x"></i>
+                </div>
+                <h4>Innovation</h4>
+                <p>Constantly exploring new ideas and technologies.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

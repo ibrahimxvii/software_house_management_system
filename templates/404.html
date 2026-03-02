@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - Imora Software House{% endblock %}
+
+{% block content %}
+<!-- Error Section -->
+<section class="error-section">
+    <div class="error-container">
+        <div class="error-visual">
+            <span class="error-code">404</span>
+            <div class="error-robot">
+                <i class="ph ph-robot ph-3x"></i>
+                <div class="error-glitch"></div>
+            </div>
+        </div>
+        
+        <h2 class="error-title">Page Not Found</h2>
+        <p class="error-subtitle">Oops! The page you're looking for seems to have vanished into the digital void.</p>
+        
+        <div class="error-actions">
+            <a href="{{ url_for('index') }}" class="btn btn-primary btn-glow btn-lg">
+                <i class="ph ph-house"></i>
+                Go Home
+            </a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline btn-lg">
+                <i class="ph ph-envelope"></i>
+                Contact Support
+            </a>
+        </div>
+        
+        <div class="error-suggestions">
+            <p>Or try these popular pages:</p>
+            <div class="suggestion-links">
+                <a href="{{ url_for('services') }}">Services</a>
+                <span class="dot">•</span>
+                <a href="{{ url_for('portfolio') }}">Portfolio</a>
+                <span class="dot">•</span>
+                <a href="{{ url_for('about') }}">About Us</a>
+                <span class="dot">•</span>
+                <a href="{{ url_for('chatbot') }}">Chatbot</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Animated Background Elements -->
+    <div class="error-bg-elements">
+        <div class="bg-number">4</div>
+        <div class="bg-number">0</div>
+        <div class="bg-number">4</div>
+    </div>
+</section>
+{% endblock %}

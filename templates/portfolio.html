@@ -1,0 +1,369 @@
+{% extends "base.html" %}
+
+{% block title %}Portfolio - Imora Software House{% endblock %}
+
+{% block content %}
+<!-- Portfolio Hero -->
+<section class="portfolio-hero">
+    <div class="container">
+        <div class="portfolio-header">
+            <div class="profile-section">
+                <div class="profile-image-container">
+
+
+                    <div class="profile-image">
+                        <img src="{{ url_for('static', filename='images/image4.jpeg') }}" alt="Your Name" class="profile-avatar-img">
+                        <div class="profile-status online"></div>
+                    </div>
+
+
+
+                    <div class="profile-badges">
+                        <span class="badge badge-primary">Student</span>
+                        <span class="badge badge-success">Available</span>
+                    </div>
+                </div>
+                
+                <div class="profile-info">
+                    <h1 class="profile-name">Muhammad Ibrahim</h1>
+                    <p class="profile-title">Full Stack Developer and AI & ML Expert</p>
+                    <p class="profile-tagline">Passionate about creating elegant solutions to complex problems through code and design.</p>
+                    
+                    <div class="profile-actions">
+                        <a href="{{ url_for('contact') }}" class="btn btn-primary btn-glow">
+                            <i class="ph ph-envelope"></i>
+                            Hire Me
+                        </a>
+                        <a href="#" class="btn btn-outline">
+                            <i class="ph ph-download"></i>
+                            Download CV
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-stats-grid">
+                <div class="stat-card-mini">
+                    <i class="ph ph-identification-card text-primary"></i>
+                    <div>
+                        <span class="stat-label">Roll Number</span>
+                        <span class="stat-value">SU-23-xx-xx-xx</span>
+                    </div>
+                </div>
+                <div class="stat-card-mini">
+                    <i class="ph ph-buildings text-success"></i>
+                    <div>
+                        <span class="stat-label">Department</span>
+                        <span class="stat-value">Software Engineering</span>
+                    </div>
+                </div>
+                <div class="stat-card-mini">
+                    <i class="ph ph-calendar text-warning"></i>
+                    <div>
+                        <span class="stat-label">Semester</span>
+                        <span class="stat-value">5th Semester</span>
+                    </div>
+                </div>
+                <div class="stat-card-mini">
+                    <i class="ph ph-map-pin text-info"></i>
+                    <div>
+                        <span class="stat-label">Location</span>
+                        <span class="stat-value">Peshawar, Pakistan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Expertise</span>
+            <h2 class="section-title">Technical Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-category-card" data-tilt>
+                <div class="skill-header">
+                    <div class="skill-icon bg-primary-soft">
+                        <i class="ph ph-code text-primary ph-2x"></i>
+                    </div>
+                    <h4>Frontend</h4>
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Vue.js</span>
+                    <span class="skill-tag">Tailwind</span>
+                </div>
+            </div>
+
+            <div class="skill-category-card" data-tilt>
+                <div class="skill-header">
+                    <div class="skill-icon bg-success-soft">
+                        <i class="ph ph-server text-success ph-2x"></i>
+                    </div>
+                    <h4>Backend</h4>
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Flask</span>
+                    <span class="skill-tag">Django</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">PostgreSQL</span>
+                    <span class="skill-tag">MongoDB</span>
+                </div>
+            </div>
+
+            <div class="skill-category-card" data-tilt>
+                <div class="skill-header">
+                    <div class="skill-icon bg-warning-soft">
+                        <i class="ph ph-wrench text-warning ph-2x"></i>
+                    </div>
+                    <h4>Tools</h4>
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">AWS</span>
+                    <span class="skill-tag">Figma</span>
+                    <span class="skill-tag">VS Code</span>
+                    <span class="skill-tag">Linux</span>
+                </div>
+            </div>
+
+            <div class="skill-category-card" data-tilt>
+                <div class="skill-header">
+                    <div class="skill-icon bg-info-soft">
+                        <i class="ph ph-brain text-info ph-2x"></i>
+                    </div>
+                    <h4>Other</h4>
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Machine Learning</span>
+                    <span class="skill-tag">Data Analysis</span>
+                    <span class="skill-tag">REST APIs</span>
+                    <span class="skill-tag">Agile</span>
+                    <span class="skill-tag">UI/UX</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Portfolio</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">A selection of recent work across web development, mobile apps, and AI solutions.</p>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card" data-tilt>
+                <div class="project-image bg-gradient-primary">
+                    <i class="ph ph-shopping-cart text-white ph-3x"></i>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-sm btn-white">View Project</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="project-category">Web</span>
+                    </div>
+                    <h4 class="project-title">E-Commerce Platform</h4>
+                    <p class="project-desc">Full-stack solution with payment integration and real-time analytics.</p>
+                    <div class="project-tech">
+                        <span>React</span>
+                        <span>Node.js</span>
+                        <span>MongoDB</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-tilt>
+                <div class="project-image bg-gradient-success">
+                    <i class="ph ph-chat-circle-dots text-white ph-3x"></i>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-sm btn-white">View Project</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="project-category">AI/ML</span>
+                    </div>
+                    <h4 class="project-title">AI Chatbot System</h4>
+                    <p class="project-desc">Intelligent customer service with NLP and sentiment analysis.</p>
+                    <div class="project-tech">
+                        <span>Python</span>
+                        <span>TensorFlow</span>
+                        <span>Flask</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-tilt>
+                <div class="project-image bg-gradient-warning">
+                    <i class="ph ph-check-square text-white ph-3x"></i>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-sm btn-white">View Project</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="project-category">Mobile</span>
+                    </div>
+                    <h4 class="project-title">Task Management App</h4>
+                    <p class="project-desc">Cross-platform app with real-time sync and offline capabilities.</p>
+                    <div class="project-tech">
+                        <span>React Native</span>
+                        <span>Firebase</span>
+                        <span>Redux</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-tilt>
+                <div class="project-image bg-gradient-info">
+                    <i class="ph ph-chart-line-up text-white ph-3x"></i>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-sm btn-white">View Project</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="project-category">Analytics</span>
+                    </div>
+                    <h4 class="project-title">Data Visualization Dashboard</h4>
+                    <p class="project-desc">Interactive dashboard for complex datasets with real-time updates.</p>
+                    <div class="project-tech">
+                        <span>D3.js</span>
+                        <span>Vue.js</span>
+                        <span>Python</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-tilt>
+                <div class="project-image bg-gradient-danger">
+                    <i class="ph ph-shield-check text-white ph-3x"></i>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-sm btn-white">View Project</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="project-category">Security</span>
+                    </div>
+                    <h4 class="project-title">Secure File Sharing</h4>
+                    <p class="project-desc">End-to-end encrypted platform with blockchain authentication.</p>
+                    <div class="project-tech">
+                        <span>Node.js</span>
+                        <span>Ethereum</span>
+                        <span>IPFS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-tilt>
+                <div class="project-image bg-gradient-secondary">
+                    <i class="ph ph-music-notes text-white ph-3x"></i>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-sm btn-white">View Project</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="project-category">Entertainment</span>
+                    </div>
+                    <h4 class="project-title">Music Streaming App</h4>
+                    <p class="project-desc">Feature-rich streaming app with recommendations and social features.</p>
+                    <div class="project-tech">
+                        <span>React</span>
+                        <span>Spotify API</span>
+                        <span>Express</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Education & Experience -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="timeline-layout">
+            <div class="timeline-column">
+                <h3 class="timeline-title">
+                    <i class="ph ph-student text-primary"></i>
+                    Education
+                </h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">2022 - 2026</span>
+                            <h4>BS Computer Science</h4>
+                            <p class="timeline-org">Sarhad University</p>
+                            <p class="timeline-desc">Focusing on AI and Software Engineering. GPA: 3.8/4.0</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">2018 - 2022</span>
+                            <h4>High School Diploma</h4>
+                            <p class="timeline-org">Iqra Collage</p>
+                            <p class="timeline-desc">Valedictorian. President of Computer Science Club.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-column">
+                <h3 class="timeline-title">
+                    <i class="ph ph-briefcase text-success"></i>
+                    Experience
+                </h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-success"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Summer 2024</span>
+                            <h4>Software Engineering Intern</h4>
+                            <p class="timeline-org">Google Inc.</p>
+                            <p class="timeline-desc">Developed microservices for Google Cloud. Improved API response time by 40%.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-info"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">2023 - Present</span>
+                            <h4>Freelance Developer</h4>
+                            <p class="timeline-org">Self-Employed</p>
+                            <p class="timeline-desc">Completed 20+ projects for clients worldwide. 5-star rating on all platforms.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA -->
+<section class="section">
+    <div class="container text-center">
+        <h2 class="section-title">Let's Work Together</h2>
+        <p class="section-subtitle">Interested in collaborating or have a project in mind?</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('contact') }}" class="btn btn-primary btn-glow btn-lg">Hire Me</a>
+            <a href="#" class="btn btn-outline btn-lg">Download CV</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

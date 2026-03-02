@@ -1,0 +1,11 @@
+# Ignore all images
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.svg
+*.webp
+
+/static/images/
+config.bat
+node_modules

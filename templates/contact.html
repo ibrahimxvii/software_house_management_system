@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Imora Software House{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="page-header-content">
+        <h1 class="page-title">Contact Us</h1>
+        <p class="page-subtitle">We'd love to hear from you</p>
+        <nav class="breadcrumb">
+            <a href="{{ url_for('index') }}">Home</a>
+            <i class="ph ph-caret-right"></i>
+            <span>Contact</span>
+        </nav>
+    </div>
+    <div class="page-header-glow"></div>
+</section>
+
+<!-- Contact Section -->
+<section class="section">
+    <div class="container">
+        <div class="contact-layout">
+            <!-- Contact Info -->
+            <div class="contact-info-panel">
+                <h3 class="panel-title">Get In Touch</h3>
+                <p class="panel-desc">Have a project in mind or just want to say hi? We'd love to hear from you.</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="method-icon bg-primary-soft">
+                            <i class="ph ph-map-pin text-primary"></i>
+                        </div>
+                        <div class="method-details">
+                            <h5>Our Location</h5>
+                            <p>Sarhad University<br>Ring Road, Peshawar, Pakistan</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="method-icon bg-success-soft">
+                            <i class="ph ph-envelope text-success"></i>
+                        </div>
+                        <div class="method-details">
+                            <h5>Email Us</h5>
+                            <a href="mailto:info@imora.com">info@imora.com</a>
+                            <a href="mailto:support@imora.com">support@imora.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="method-icon bg-warning-soft">
+                            <i class="ph ph-phone text-warning"></i>
+                        </div>
+                        <div class="method-details">
+                            <h5>Call Us</h5>
+                            <a href="tel:+923001234567">+92 300 1234567</a>
+                            <a href="tel:+923009876543">+92 300 9876543</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="method-icon bg-info-soft">
+                            <i class="ph ph-clock text-info"></i>
+                        </div>
+                        <div class="method-details">
+                            <h5>Working Hours</h5>
+                            <p>Mon - Fri: 9AM - 3PM<br>Sat: 10AM - 2PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-panel">
+                <div class="form-card">
+                    <h3 class="form-title">Send Message</h3>
+                    <form action="{{ url_for('contact') }}" method="POST" id="contactForm" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="ph ph-user"></i>
+                                    Your Name
+                                </label>
+                                <input type="text" class="form-input" name="name" placeholder="Your name here" required minlength="2">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="ph ph-envelope"></i>
+                                    Your Email
+                                </label>
+                                <input type="email" class="form-input" name="email" placeholder="ibrahim@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="ph ph-text-t"></i>
+                                Subject
+                            </label>
+                            <input type="text" class="form-input" name="subject" placeholder="Project Inquiry" required minlength="3">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="ph ph-chat-text"></i>
+                                Message
+                            </label>
+                            <textarea class="form-textarea" name="message" placeholder="Tell us about your project..." required minlength="10" rows="5"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-glow btn-lg w-full">
+                            <i class="ph ph-paper-plane-right"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="map-container">
+            <div class="map-placeholder">
+                <i class="ph ph-map-trifold text-primary ph-3x"></i>
+                <h4>Interactive Map</h4>
+                <p>Sarhad University, Ring Road, Peshawar, Pakistan</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Form validation
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    const email = this.querySelector('input[type="email"]').value;
+    if (!email.includes('@') || !email.includes('.')) {
+        e.preventDefault();
+        showFlash('Please enter a valid email address', 'danger');
+    }
+});
+</script>
+{% endblock %}
